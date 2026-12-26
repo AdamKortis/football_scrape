@@ -12,7 +12,7 @@ class MainEngine():
 
         self.scrape_menu = {'Scrape Update': None
                             , 'Full Scrape': None
-                            , 'Update Scrape': None
+                            , 'Specific Scrape': None
                             , 'Previous Menu': self.exit_sub_menu}
 
         # class variables
@@ -71,8 +71,14 @@ class MainEngine():
         # call scrape menu and functions
         while selection_return:
             selection = self.display_menu(self.scrape_menu)
-            # exit out of loop if 
+            # run selection
             selection_return = self.scrape_menu[selection]()
+            # need to begin to implement request and scrape module
+            # looks like first step is to scrape scheule data
+            # check if file exists if no file create one
+            # check to see if data exists in file, if not run that script
+            # if so use team schedule to pull data and save it
+            # 
 
 
     ### METHODS FOR MODELLING DATA ###
