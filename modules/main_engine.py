@@ -3,28 +3,29 @@
 # handle modules for pulling, storing, and analyzing data
 
 class MainEngine():
+    ### INITIALIZE CLASS ###
     def __init__(self) -> None:
         # menu options
-        self.main_menu = {'Scrape Data': None
-                          , 'Create Model': None}
+        self.main_menu = {'Scrape Menu': self.go_to_scrape_selection
+                          , 'Model Menu': self.go_to_model_selection
+                          , 'Exit Program': self.exit_program}
 
         self.scrape_menu = {'Scrape Update': None
                             , 'Full Scrape': None
-                            , 'Update Scrape': None}
-       
-    # method for main menu
-    # - menu select
-    # 1. Scrape specific data
-    # 2. Scrape bulk of data
-    # 3. Run model
-    # 4. Create analytics
-    # These will do for now
+                            , 'Update Scrape': None
+                            , 'Previous Menu': self.exit_sub_menu}
 
-    # just use txt files for now
-    # save raw data from scrape
-    # clean aftwards for display or modeling
+        # class variables
+        self.run = True
 
-    def display_menu(self, menu_options: dict) -> None:
+
+    ### RUN PROGRAM ###
+    def run_program(self) -> None:
+        self.go_to_main_menu()
+
+    
+    ### GENERAL CLASS METHODS ###
+    def display_menu(self, menu_options: dict) -> str:
         # print menus
         for x, key in enumerate(menu_options.keys()):
             print(f'{x+1}. {key}')
@@ -46,7 +47,35 @@ class MainEngine():
             else:
                 print(f'Invalid selection please enter a value between {1} and {len(menu_options)}.')
 
-        # run program
         selection_key = list(menu_options.keys())[selection-1]
-        menu_options[selection_key]
+        return selection_key
 
+    def exit_program(self) -> None:
+        self.run = False
+
+    def exit_sub_menu(self) -> bool:
+        return False
+
+    def clear_screen(self) -> None:
+        pass
+    
+    def go_to_main_menu(self) -> None:
+        while self.run:
+            selection_key = self.display_menu(self.main_menu)
+            self.main_menu[selection_key]()
+
+    
+    ### METHODS FOR SCRAPING DATA ###
+    def go_to_scrape_selection(self) -> bool:
+        selection_return = True
+        # call scrape menu and functions
+        while selection_return:
+            selection = self.display_menu(self.scrape_menu)
+            # exit out of loop if 
+            selection_return = self.scrape_menu[selection]()
+
+
+    ### METHODS FOR MODELLING DATA ###
+    def go_to_model_selection(self) -> bool:
+        # call model meny and functions
+        pass

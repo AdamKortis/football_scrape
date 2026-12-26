@@ -8,7 +8,7 @@ from modules.main_engine import MainEngine
 
 def main() -> None:
     main_engine = MainEngine()
-    main_engine.display_menu(main_engine.main_menu)
+    main_engine.run_program()
 
 if __name__ == '__main__':
     main()
