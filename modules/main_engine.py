@@ -1,24 +1,27 @@
 # main engin will control how the program operates
 # create main selection window
 # handle modules for pulling, storing, and analyzing data
+from modules.scrape_engine import ScrapeEngine
+
 
 class MainEngine():
     ### INITIALIZE CLASS ###
     def __init__(self) -> None:
+        # class variables
+        self.run = True
+
+        # engine variables
+        self.scrape_engine = ScrapeEngine()
+
         # menu options
         self.main_menu = {'Scrape Menu': self.go_to_scrape_selection
                           , 'Model Menu': self.go_to_model_selection
                           , 'Exit Program': self.exit_program}
 
-        self.scrape_menu = {'Scrape Update': None
-                            , 'Full Scrape': None
-                            , 'Specific Scrape': None
+        self.scrape_menu = {'Pull NFL Schedules': self.scrape_engine.pull_nfl_schedules
                             , 'Previous Menu': self.exit_sub_menu}
 
-        # class variables
-        self.run = True
-
-
+        
     ### RUN PROGRAM ###
     def run_program(self) -> None:
         self.go_to_main_menu()
