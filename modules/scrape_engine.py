@@ -27,7 +27,7 @@ class ScrapeEngine():
         header = 'year,season,week,response\n'
         f.write(header)
         while run_loop:
-            if year_num == 1990:
+            if year_num < 1900:
                 break
             for season in range(1, 4):
                 for week in range(1, 19):
